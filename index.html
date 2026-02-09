@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON SERPENT - Classic Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1 class="game-title">
+                <span class="title-glow">NEON</span>
+                <span class="title-separator">▸</span>
+                <span class="title-glow">SERPENT</span>
+            </h1>
+            <p class="game-subtitle">RETRO ARCADE EXPERIENCE</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-label">SCORE</div>
+                <div class="stat-value" id="currentScore">0</div>
+            </div>
+            
+            <div class="stat-box highlight">
+                <div class="stat-label">HIGH SCORE</div>
+                <div class="stat-value" id="highScore">0</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-label">LEVEL</div>
+                <div class="stat-value" id="level">1</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-label">FOOD</div>
+                <div class="stat-value" id="foodCount">0</div>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- Game Overlay -->
+            <div class="game-overlay" id="gameOverlay">
+                <div class="overlay-content">
+                    <div class="overlay-icon">🐍</div>
+                    <h2 class="overlay-title">READY TO PLAY?</h2>
+                    <p class="overlay-text">Use arrow keys or WASD to control the snake</p>
+                    <button class="btn-primary" id="startButton">
+                        <span>START GAME</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <div class="controls-hint">
+                        <div class="key-row">
+                            <kbd>↑</kbd>
+                        </div>
+                        <div class="key-row">
+                            <kbd>←</kbd>
+                            <kbd>↓</kbd>
+                            <kbd>→</kbd>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div class="game-overlay" id="gameOverOverlay">
+                <div class="overlay-content">
+                    <div class="overlay-icon gameover-icon">💀</div>
+                    <h2 class="overlay-title game-over-title">GAME OVER</h2>
+                    <div class="final-stats">
+                        <div class="final-stat">
+                            <span class="final-stat-label">FINAL SCORE</span>
+                            <span class="final-stat-value" id="finalScore">0</span>
+                        </div>
+                        <div class="final-stat">
+                            <span class="final-stat-label">LEVEL REACHED</span>
+                            <span class="final-stat-value" id="finalLevel">1</span>
+                        </div>
+                        <div class="final-stat">
+                            <span class="final-stat-label">FOOD EATEN</span>
+                            <span class="final-stat-value" id="finalFood">0</span>
+                        </div>
+                    </div>
+                    <div id="newHighScore" class="new-high-score">
+                        <div class="trophy-icon">🏆</div>
+                        <span>NEW HIGH SCORE!</span>
+                    </div>
+                    <button class="btn-primary" id="restartButton">
+                        <span>PLAY AGAIN</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div class="game-overlay" id="pauseOverlay">
+                <div class="overlay-content">
+                    <div class="overlay-icon">⏸</div>
+                    <h2 class="overlay-title">PAUSED</h2>
+                    <p class="overlay-text">Press SPACE or P to resume</p>
+                    <button class="btn-primary" id="resumeButton">
+                        <span>RESUME GAME</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls & Info -->
+        <div class="info-container">
+            <div class="info-box">
+                <h3 class="info-title">CONTROLS</h3>
+                <div class="info-content">
+                    <div class="control-item">
+                        <kbd class="key-small">↑</kbd>
+                        <kbd class="key-small">↓</kbd>
+                        <kbd class="key-small">←</kbd>
+                        <kbd class="key-small">→</kbd>
+                        <span>Move Snake</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd class="key-small">W</kbd>
+                        <kbd class="key-small">A</kbd>
+                        <kbd class="key-small">S</kbd>
+                        <kbd class="key-small">D</kbd>
+                        <span>Alternative Controls</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd class="key-small">SPACE</kbd>
+                        <span>or</span>
+                        <kbd class="key-small">P</kbd>
+                        <span>Pause/Resume</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 class="info-title">HOW TO PLAY</h3>
+                <div class="info-content">
+                    <ul class="game-rules">
+                        <li><span class="rule-icon">🎯</span> Eat food to grow and score points</li>
+                        <li><span class="rule-icon">⚡</span> Speed increases every 5 food items</li>
+                        <li><span class="rule-icon">💀</span> Don't hit walls or yourself</li>
+                        <li><span class="rule-icon">🏆</span> Beat your high score!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 class="info-title">SCORING</h3>
+                <div class="info-content">
+                    <div class="scoring-item">
+                        <span class="score-label">Regular Food</span>
+                        <span class="score-points">+10 pts</span>
+                    </div>
+                    <div class="scoring-item">
+                        <span class="score-label">Level Bonus</span>
+                        <span class="score-points">×Level</span>
+                    </div>
+                    <div class="scoring-item">
+                        <span class="score-label">Speed Bonus</span>
+                        <span class="score-points">+5 pts/lvl</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p>Built with HTML5 Canvas &amp; JavaScript | Panagiotis Masouridis</p>
+            <div class="tech-badges">
+                <span class="badge">HTML5</span>
+                <span class="badge">CSS3</span>
+                <span class="badge">JavaScript</span>
+                <span class="badge">Canvas API</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
