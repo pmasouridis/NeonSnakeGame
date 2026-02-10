@@ -1,6 +1,6 @@
 # 🐍 NEON SERPENT - Classic Snake Game
 
-A visually stunning, retro-futuristic Snake game built with HTML5 Canvas, perfect for portfolio showcases. Features neon aesthetics, smooth animations, progressive difficulty, and comprehensive scoring system.
+A visually stunning, retro-futuristic Snake game built with HTML5 Canvas. Features neon aesthetics, smooth animations, progressive difficulty, and comprehensive scoring system.
 
 ![Neon Serpent Game](preview.png)
 
